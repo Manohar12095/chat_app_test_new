@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusChat — Sign In</title>
+  <meta name="description" content="NexusChat — Next-generation AI-powered messaging platform. Sign in to connect.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💬%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+<div class="auth-page">
+  <!-- Animated background -->
+  <div class="auth-bg">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+    <div class="auth-orb auth-orb-3"></div>
+  </div>
+  <div class="auth-grid"></div>
+
+  <!-- Auth card -->
+  <div class="auth-container">
+    <div class="auth-card">
+      <!-- Brand -->
+      <div class="auth-brand">
+        <div class="auth-logo">💬</div>
+        <div class="auth-app-name">NexusChat</div>
+        <div class="auth-tagline">NEXT-GENERATION AI MESSAGING</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin">Sign In</button>
+        <button class="auth-tab" id="tabSignup">Create Account</button>
+      </div>
+
+      <div class="auth-panels">
+        <!-- Login Panel -->
+        <form class="auth-panel" id="loginForm" autocomplete="on">
+          <div class="auth-field">
+            <label class="auth-label" for="loginEmail">Email or Phone</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">✉️</span>
+              <input class="auth-input" type="text" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="loginPassword">Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔒</span>
+              <input class="auth-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+          </div>
+          <div style="text-align:right;margin-top:-4px;">
+            <a href="#" style="font-size:0.78rem;color:var(--neon-green);text-decoration:none;font-weight:600;">Forgot password?</a>
+          </div>
+          <button type="submit" class="auth-btn">Sign In →</button>
+          <div class="auth-divider">or continue with</div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" onclick="document.getElementById('loginEmail').value='demo@nexuschat.app';document.getElementById('loginPassword').value='demo123';"
+              style="flex:1;padding:11px;background:var(--bg-glass);border:1px solid var(--border-color);border-radius:var(--radius-md);color:var(--text-secondary);font-size:0.85rem;cursor:pointer;transition:all 0.2s;font-family:var(--font-main);"
+              onmouseover="this.style.background='var(--bg-glass-hover)'" onmouseout="this.style.background='var(--bg-glass)'">
+              🚀 Demo Account
+            </button>
+          </div>
+        </form>
+
+        <!-- Signup Panel -->
+        <form class="auth-panel hidden" id="signupForm" autocomplete="on">
+          <div class="auth-field">
+            <label class="auth-label" for="signupName">Full Name</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">👤</span>
+              <input class="auth-input" type="text" id="signupName" placeholder="Your name" autocomplete="name" />
+            </div>
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="signupEmail">Email</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">✉️</span>
+              <input class="auth-input" type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="signupPassword">Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔒</span>
+              <input class="auth-input" type="password" id="signupPassword" placeholder="Min. 6 characters" autocomplete="new-password" />
+            </div>
+          </div>
+          <button type="submit" class="auth-btn">Create Account →</button>
+          <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;line-height:1.5;">
+            By signing up, you agree to our <a href="#" style="color:var(--neon-green);">Terms</a> and <a href="#" style="color:var(--neon-green);">Privacy Policy</a>
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+      Built with ❤️ · NexusChat v2.0 · <a href="#">Privacy</a> · <a href="#">Terms</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

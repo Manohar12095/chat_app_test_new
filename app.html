@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusChat — Messages</title>
+  <meta name="description" content="NexusChat — Next-generation AI-powered messaging. Chat smarter.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💬%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/panel.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<!-- ======================================================== -->
+<!-- MAIN APP LAYOUT                                          -->
+<!-- ======================================================== -->
+<div class="app-layout">
+
+  <!-- ====================================================== -->
+  <!-- LEFT SIDEBAR                                           -->
+  <!-- ====================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Header -->
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">💬</div>
+        <span class="sidebar-title">NexusChat</span>
+      </div>
+      <div class="sidebar-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle Theme">☀️</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+        <button class="icon-btn" id="newChatBtn" title="New Chat">✏️</button>
+      </div>
+    </div>
+
+    <!-- Stories / Status Row -->
+    <div class="stories-row" id="storiesRow">
+      <!-- Rendered by sidebar.js -->
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-inner">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search conversations..." />
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="unread">Unread</button>
+      <button class="filter-tab" data-filter="groups">Groups</button>
+      <button class="filter-tab" data-filter="ai">AI</button>
+    </div>
+
+    <!-- Conversation List -->
+    <div class="conversation-list" id="conversationList">
+      <!-- Rendered by sidebar.js -->
+    </div>
+
+    <!-- Profile Mini -->
+    <div class="sidebar-profile">
+      <div class="sidebar-profile-avatar">🧑‍💼</div>
+      <div>
+        <div class="sidebar-profile-name" id="sidebarUserName">Alex Johnson</div>
+        <div class="sidebar-profile-status">🟢 Online</div>
+      </div>
+    </div>
+
+    <!-- New Chat FAB -->
+    <button class="new-chat-fab" id="newChatBtn" title="New Chat">+</button>
+  </aside>
+
+  <!-- ====================================================== -->
+  <!-- MAIN CHAT AREA                                         -->
+  <!-- ====================================================== -->
+  <main class="chat-area" id="chatArea">
+
+    <!-- EMPTY STATE (no conversation selected) -->
+    <div class="chat-empty" id="chatEmpty">
+      <div class="chat-empty-icon">💬</div>
+      <h2>Welcome to NexusChat</h2>
+      <p>Select a conversation to start messaging. Experience AI-powered chat with smart replies, voice messages, and more.</p>
+      <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
+        <div style="background:var(--bg-glass-strong);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:12px 20px;font-size:0.82rem;color:var(--text-muted);cursor:pointer;" onclick="document.querySelector('.conversation-item').click()">
+          🚀 Start chatting
+        </div>
+        <div style="background:var(--neon-green-dim);border:1px solid var(--neon-green);border-radius:var(--radius-md);padding:12px 20px;font-size:0.82rem;color:var(--neon-green);cursor:pointer;" onclick="document.querySelector('.conversation-item[data-id=ai]')?.click()">
+          🤖 Try Nexus AI
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT WINDOW (hidden until a conversation is selected) -->
+    <div id="chatWindow" class="hidden chat-window-inner">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <button class="chat-header-back" id="chatBackBtn">←</button>
+        <div class="chat-header-avatar" id="chatHeaderAvatar">👤</div>
+        <div class="chat-header-info">
+          <div class="chat-header-name" id="chatHeaderName">Contact Name</div>
+          <div class="chat-header-status" id="chatHeaderStatus">
+            <span class="status-dot online" id="chatStatusDot"></span>
+            <span class="chat-header-status-text" id="chatStatusText">Online</span>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button class="icon-btn" id="voiceCallBtn" title="Voice Call">📞</button>
+          <button class="icon-btn" id="videoCallBtn" title="Video Call">📹</button>
+          <button class="icon-btn" id="headerAIBtn" title="AI Assistant">🤖</button>
+          <button class="icon-btn" id="chatSearchBtn" title="Search in Chat">🔍</button>
+          <button class="icon-btn" id="panelToggleBtn" title="Contact Info">ℹ️</button>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages-container" id="messagesContainer">
+        <!-- Messages rendered by chat.js -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator hidden" id="typingIndicator">
+        <div class="typing-avatar" id="typingAvatar">👤</div>
+        <div class="typing-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+        <span class="typing-label" id="typingLabel">typing...</span>
+      </div>
+
+      <!-- Smart Replies -->
+      <div class="smart-replies hidden" id="smartReplies">
+        <!-- Rendered by ai.js -->
+      </div>
+
+      <!-- Message Input Area -->
+      <div class="chat-input-area">
+        <!-- Reply bar -->
+        <div class="reply-bar hidden" id="replyBar">
+          <div class="reply-bar-content">
+            <span class="reply-bar-icon">↩️</span>
+            <div class="reply-bar-text">
+              <div class="reply-bar-name" id="replyBarName">Name</div>
+              <div class="reply-bar-preview" id="replyBarPreview">Message preview</div>
+            </div>
+          </div>
+          <button class="reply-close-btn" id="replyCloseBtn">✕</button>
+        </div>
+
+        <!-- Voice Recording UI -->
+        <div class="voice-recording-ui hidden" id="voiceRecordingUI">
+          <div class="voice-timer">
+            <div class="voice-timer-dot"></div>
+            <span id="voiceTimer">00:00</span>
+          </div>
+          <div class="voice-waveform-bars">
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+            <div class="voice-wave-bar"></div>
+          </div>
+          <button class="voice-cancel-btn" id="voiceCancelBtn">✕ Cancel</button>
+          <button class="voice-send-btn" id="voiceSendBtn">▶</button>
+        </div>
+
+        <!-- Normal Input Row -->
+        <div class="chat-input-row">
+          <div class="chat-input-wrap">
+            <textarea class="chat-input" id="chatInput" rows="1" placeholder="Type a message..." autocomplete="off"></textarea>
+            <div class="chat-input-actions">
+              <div style="position:relative;">
+                <button class="input-icon-btn" id="emojiBtn" title="Emoji">😊</button>
+                <!-- Emoji Picker -->
+                <div class="emoji-picker hidden" id="emojiPicker">
+                  <input type="text" class="emoji-search" placeholder="Search emoji..." />
+                  <div class="emoji-categories"></div>
+                  <div class="emoji-grid"></div>
+                </div>
+              </div>
+              <button class="input-icon-btn" id="voiceInputBtn" title="Voice Input">🎤</button>
+              <button class="input-icon-btn" id="micBtn" title="Hold to Record">🎙️</button>
+              <button class="input-icon-btn" title="Attach File" onclick="Toast.show('📎 File sharing coming soon!', 'info')">📎</button>
+            </div>
+          </div>
+          <button class="send-btn" id="sendBtn" title="Send">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Bot Avatar (floating) -->
+    <div class="ai-bot-avatar" id="aiBotAvatar" title="Nexus AI Assistant">🤖</div>
+
+    <!-- AI Panel -->
+    <div class="ai-panel hidden" id="aiPanel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-icon">🤖</div>
+        <span class="ai-panel-title">Nexus AI Assistant</span>
+      </div>
+      <button class="ai-action-btn" id="aiSummarizeBtn">📝 Summarize conversation</button>
+      <button class="ai-action-btn" id="aiTranslateBtn">🌐 Translate last message</button>
+      <button class="ai-action-btn" id="aiSuggestBtn">💡 Suggest smart replies</button>
+      <button class="ai-action-btn" onclick="document.querySelector('.conversation-item[data-id=ai]')?.click();document.getElementById('aiPanel').classList.add('hidden')">🤖 Open AI Chat</button>
+    </div>
+  </main>
+
+  <!-- ====================================================== -->
+  <!-- RIGHT SMART PANEL                                      -->
+  <!-- ====================================================== -->
+  <aside class="smart-panel panel-closed" id="smartPanel">
+    <!-- Panel Header -->
+    <div class="panel-header">
+      <span class="panel-title">Contact Info</span>
+      <button class="panel-close-btn" id="panelCloseBtn">✕</button>
+    </div>
+
+    <!-- Profile -->
+    <div class="panel-profile">
+      <div class="panel-avatar" id="panelAvatar">👤</div>
+      <div class="panel-user-name" id="panelName">Contact Name</div>
+      <div class="panel-user-status" id="panelStatus">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--neon-green);display:inline-block;"></span>Online
+      </div>
+      <div class="panel-user-bio" id="panelBio">Available</div>
+      <div class="panel-action-row">
+        <button class="panel-action-btn" onclick="Call.startCall(Chat.getActiveId(), 'voice')">
+          <span class="panel-action-icon">📞</span>Call
+        </button>
+        <button class="panel-action-btn" onclick="Call.startCall(Chat.getActiveId(), 'video')">
+          <span class="panel-action-icon">📹</span>Video
+        </button>
+        <button class="panel-action-btn" onclick="Toast.show('🔇 Muted notifications', 'info')">
+          <span class="panel-action-icon">🔔</span>Mute
+        </button>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="panel-section">
+      <div class="panel-section-header">
+        <span class="panel-section-title">Info</span>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📱</div>
+        <span id="panelPhone">+1 (555) 000-0000</span>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <span id="panelLastSeen">Last seen recently</span>
+      </div>
+    </div>
+
+    <!-- Shared Media -->
+    <div class="panel-section">
+      <div class="panel-section-header">
+        <span class="panel-section-title">Shared Media</span>
+        <span class="panel-see-all" onclick="Toast.show('📁 Full media gallery coming soon!', 'info')">See all</span>
+      </div>
+      <div class="media-grid">
+        <div class="media-thumb">🖼️<div class="media-thumb-overlay">View</div></div>
+        <div class="media-thumb">📸<div class="media-thumb-overlay">View</div></div>
+        <div class="media-thumb">🎥<div class="media-thumb-overlay">View</div></div>
+        <div class="media-thumb">🖼️<div class="media-thumb-overlay">View</div></div>
+        <div class="media-thumb">📸<div class="media-thumb-overlay">View</div></div>
+        <div class="media-thumb">🎵<div class="media-thumb-overlay">View</div></div>
+      </div>
+    </div>
+
+    <!-- AI Suggestions -->
+    <div class="panel-section">
+      <div class="panel-section-header">
+        <span class="panel-section-title">✨ AI Insights</span>
+      </div>
+      <div id="panelAISuggestions">
+        <!-- Rendered by panel.js -->
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="panel-section">
+      <div class="panel-section-header">
+        <span class="panel-section-title">Settings</span>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-left">
+          <span class="settings-icon">🌙</span>
+          <div>
+            <div class="settings-label">Dark Mode</div>
+            <div class="settings-sub">Toggle light/dark theme</div>
+          </div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="themeToggleInput" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="settings-row" onclick="Toast.show('🔔 Notification settings coming soon!', 'info')">
+        <div class="settings-row-left">
+          <span class="settings-icon">🔔</span>
+          <div>
+            <div class="settings-label">Notifications</div>
+          </div>
+        </div>
+        <span style="color:var(--text-muted);font-size:0.9rem;">›</span>
+      </div>
+      <div class="settings-row" onclick="sessionStorage.clear();window.location.href='index.html'">
+        <div class="settings-row-left">
+          <span class="settings-icon">🚪</span>
+          <div>
+            <div class="settings-label" style="color:#f44336;">Sign Out</div>
+          </div>
+        </div>
+        <span style="color:var(--text-muted);font-size:0.9rem;">›</span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ======================================================== -->
+<!-- CONTEXT MENU                                             -->
+<!-- ======================================================== -->
+<div class="context-menu hidden" id="contextMenu">
+  <button class="context-item" onclick="Chat.contextAction('reply')">↩️ Reply</button>
+  <button class="context-item" onclick="Chat.contextAction('react')">❤️ React</button>
+  <button class="context-item" onclick="Chat.contextAction('copy')">📋 Copy</button>
+  <button class="context-item" onclick="Chat.contextAction('translate')">🌐 Translate</button>
+  <button class="context-item" onclick="Chat.contextAction('forward')">📤 Forward</button>
+  <div class="context-divider"></div>
+  <button class="context-item danger" onclick="Chat.contextAction('delete')">🗑️ Delete</button>
+</div>
+
+<!-- ======================================================== -->
+<!-- CALL OVERLAY                                             -->
+<!-- ======================================================== -->
+<div class="call-overlay hidden" id="callOverlay">
+  <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:4px;" id="callType">📞 Voice Call</div>
+  <div class="call-ring-wrapper">
+    <div class="call-ring"></div>
+    <div class="call-ring"></div>
+    <div class="call-avatar" id="callContactAvatar">👤</div>
+  </div>
+  <div class="call-name" id="callContactName">Contact Name</div>
+  <div class="call-status" id="callStatus">Calling...</div>
+  <div class="call-timer" id="callTimer" style="margin-top:-6px">00:00</div>
+  <div class="call-controls">
+    <button class="call-btn" id="callMuteBtn" title="Mute">🔇</button>
+    <button class="call-btn" id="callSpeakerBtn" title="Speaker">🔊</button>
+    <button class="call-btn end" id="callEndBtn" title="End Call">📵</button>
+    <button class="call-btn" id="callVideoBtn" title="Video">📹</button>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- AI MODAL (Summary, Translate)                           -->
+<!-- ======================================================== -->
+<div class="modal-overlay hidden" id="aiModal">
+  <div class="modal-card">
+    <div class="modal-title" id="aiModalTitle">🧠 AI Assistant</div>
+    <div class="modal-body" id="aiModalBody">Processing...</div>
+    <div class="modal-footer">
+      <button class="modal-btn" onclick="AI.closeModal()">Close</button>
+      <button class="modal-btn primary" onclick="Toast.show('Copied to clipboard!','success');AI.closeModal()">Copy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- MOBILE BOTTOM NAVIGATION                                -->
+<!-- ======================================================== -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <button class="mobile-nav-btn active" data-tab="chats">
+      <span class="nav-icon">💬</span>
+      <span>Chats</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="status">
+      <span class="nav-icon">🔆</span>
+      <span>Status</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="ai">
+      <span class="nav-icon">🤖</span>
+      <span>AI</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="profile">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Scripts (load order matters) -->
+<script src="js/data.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/call.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
